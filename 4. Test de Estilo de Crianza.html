@@ -1,0 +1,557 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Test de Estilo de Crianza</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: una columna de 860px. Primero los datos de los niños (nombre y edad en filas), luego 20 frases cortas donde cada frase se responde para todos los niños a la vez, y al final un informe por niño con el plano calidez × límites (Maccoby y Martin). */
+:root{
+  --bg:#F2F6F6;
+  --surface:#FFFFFF;
+  --fg:#16262C;
+  --fg-2:#4B5F66;
+  --line:#D3DEE0;
+  --accent:#0E6E6A;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#D5ECE9;
+  --bar:#A9BEC2;
+  --quad:#E8EFF0;
+  --warn:#9A5B00;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-ui:'Figtree','Segoe UI',system-ui,sans-serif;
+  --font-report:Calibri,Carlito,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1719;--surface:#172326;--fg:#E7EFF0;--fg-2:#9DB1B6;--line:#2A3C40;
+    --accent:#58C4BD;--accent-ink:#06211F;--accent-soft:#1D3F3D;--bar:#4A6468;--quad:#1E2D31;--warn:#E0A63A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1719;--surface:#172326;--fg:#E7EFF0;--fg-2:#9DB1B6;--line:#2A3C40;
+  --accent:#58C4BD;--accent-ink:#06211F;--accent-soft:#1D3F3D;--bar:#4A6468;--quad:#1E2D31;--warn:#E0A63A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--fg);
+  font-family:var(--font-ui);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:28px 56px;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.wrap>*{min-width:0}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.75rem,5.5vw,2.5rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font-family:var(--font-display);font-weight:700;font-size:1.35rem;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--font-display);font-weight:700;font-size:1.25rem;margin:0}
+header p{margin:0;color:var(--fg-2);max-width:60ch}
+.steps{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--fg-2)}
+.steps b{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.lead{margin:0 0 16px;color:var(--fg-2);max-width:62ch}
+
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) 150px auto;gap:12px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-of-type{border-top:0;padding-top:0}
+.num{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;min-width:0}
+.f input,.f select{font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:48px;width:100%}
+.prow .rm{display:flex;gap:6px;align-items:center;min-height:48px}
+.btn{font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:8px 12px;min-height:44px;font-size:14px}
+.btn.link{border:0;background:none;color:var(--fg-2);text-decoration:underline;padding-inline:8px}
+.addrow{margin-top:8px}
+
+.progress{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:14px;color:var(--fg-2)}
+.prog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.qs{list-style:none;margin:0;padding:0}
+.q{display:flex;flex-direction:column;gap:12px;padding:20px 0;border-top:1px solid var(--line)}
+.qh{display:flex;gap:12px;align-items:baseline}
+.qn{font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg-2);min-width:3.8em;letter-spacing:.04em}
+.qt{margin:0;font-weight:600;font-size:17px;line-height:1.4;min-width:0}
+.rows{display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:10px}
+.crow.missing{background:var(--accent-soft)}
+.cn{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;min-width:0}
+.cn .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;min-width:0}
+.opt{position:relative;display:block;min-width:0}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 3px;border:1px solid var(--line);border-radius:8px;font-size:13px;line-height:1.2;background:var(--bg);color:var(--fg-2)}
+.opt:hover span{border-color:var(--accent)}
+.opt input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:18px}
+.msg{margin:12px 0 0;min-height:1.4em;font-size:15px;color:var(--warn);font-weight:600}
+.msg.ok{color:var(--accent)}
+
+.reports{display:flex;flex-direction:column;gap:20px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:24px;color:var(--fg-2)}
+.empty p{margin:0;max-width:56ch}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:16px}
+.rhead .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.pill{font-size:14px;color:var(--fg-2)}
+.viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:22px;align-items:center;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:99px}
+.bar.top i{background:var(--accent)}
+.bar.top .nm2{font-weight:700}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.plane{min-width:0}
+.plane svg{display:block;width:100%;height:auto;max-width:100%}
+.plane figcaption{font-size:12px;color:var(--fg-2);margin-top:4px;text-align:center}
+.q-rect{fill:var(--quad)}
+.q-rect.on{fill:var(--accent-soft)}
+.q-txt{font:600 10.5px var(--font-ui);fill:var(--fg-2)}
+.q-txt.on{fill:var(--fg)}
+.ax{font:500 10px var(--font-ui);fill:var(--fg-2)}
+.dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.report{font-family:var(--font-report);font-size:11pt;font-style:italic;line-height:1.5;color:var(--fg)}
+.report p{margin:0 0 .75em;font-style:italic}
+.report b{font-weight:700;font-style:italic}
+.note{font-size:13px;color:var(--fg-2);max-width:70ch;margin:0}
+@media (max-width:620px){
+  .viz{grid-template-columns:minmax(0,1fr)}
+  .card{padding:16px}
+  .prow{grid-template-columns:34px minmax(0,1fr);align-items:end}
+  .prow .f.age{grid-column:2}
+  .prow .rm{grid-column:2}
+  .crow{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Test de estilo de crianza</h1>
+    <p>Para mamás, papás y cuidadores de niños de 2 a 14 años. Responde por todos tus hijos a la vez y recibe un informe de cada uno.</p>
+    <ol class="steps">
+      <li><b>1</b>Escribe el nombre y la edad de cada niño</li>
+      <li><b>2</b>Lee cada frase y marca una opción por niño</li>
+      <li><b>3</b>Pulsa «Ver informes»</li>
+    </ol>
+  </header>
+
+  <section class="card" id="people" aria-label="Datos de los niños"></section>
+
+  <section class="card" id="form" aria-label="Frases del test"></section>
+
+  <section class="reports" aria-label="Informes">
+    <div>
+      <h2>Informes</h2>
+      <p class="note">Un informe por niño, en Calibri 11 cursiva.</p>
+    </div>
+    <div class="reports" id="reports"></div>
+    <p class="note">Este test es una guía y no un diagnóstico. Se basa en los modelos de Baumrind y de Maccoby y Martin. Las respuestas se quedan en esta página. Si algo te preocupa de la conducta o el desarrollo de tu hijo, consulta con un profesional de la salud mental infantil.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var LABELS=['Nunca','Pocas veces','A veces','Muchas veces','Siempre'];
+
+  var BASE={
+    D:[
+      'Cuando mi hijo(a) se porta mal, le explico por qué eso está mal.',
+      'Me doy tiempo para escuchar lo que mi hijo(a) siente, aunque yo no esté de acuerdo.',
+      'En mi casa las reglas son claras. Mi hijo(a) sabe lo que debe hacer.',
+      'Dejo que mi hijo(a) escoja cosas pequeñas según su edad, como la ropa o a qué jugar.',
+      'Cuando mi hijo(a) está muy enojado o llorando, primero lo calmo y después hablamos de lo que pasó.'
+    ],
+    A:[
+      'Quiero que mi hijo(a) obedezca sin discutir, aunque yo no le explique por qué.',
+      'Cuando mi hijo(a) hace algo mal, lo castigo fuerte (con gritos, amenazas o quitándole algo importante).',
+      'Mi hijo(a) casi no puede dar su opinión sobre las reglas de la casa.',
+      'Me molesta mucho que mi hijo(a) me conteste o me lleve la contra.',
+      'Me enojo cuando mi hijo(a) no cumple lo que yo espero (portarse bien, sacar buenas notas, ser ordenado).'
+    ],
+    P:[
+      'Cuando mi hijo(a) insiste o hace berrinche, termino dándole lo que quiere.',
+      'Las reglas de mi casa cambian según mi ánimo o mi cansancio.',
+      'Me cuesta poner castigos o consecuencias, aunque sé que son necesarias.',
+      'Prefiero llevarme bien con mi hijo(a) antes que ponerle límites.',
+      'Mi hijo(a) decide solo cosas que todavía no le tocan, como la hora de dormir, el celular o la comida.'
+    ],
+    I:[
+      'Por el trabajo u otras ocupaciones, tengo poco tiempo o fuerzas para estar con mi hijo(a) cada día.',
+      'No siempre sé con quién está mi hijo(a), qué hace en la escuela o cómo le va.',
+      'Casi no reviso las tareas ni los horarios de mi hijo(a). Se las arregla solo.',
+      'Cuando mi hijo(a) me cuenta algo, muchas veces estoy mirando el celular o haciendo otra cosa.',
+      'Le doy pocos abrazos o palabras cariñosas a mi hijo(a) en el día a día.'
+    ]
+  };
+  var QUESTIONS=[];
+  for(var r=0;r<5;r++){['D','A','P','I'].forEach(function(k){QUESTIONS.push({s:k,t:BASE[k][r]});});}
+  var N=QUESTIONS.length;
+
+  var STYLES={
+    D:{short:'Democrático',full:'Democrático (autoritativo)',desc:'Calidez alta, límites claros',
+       resumen:'Combina afecto, diálogo y normas firmes que se explican. {n} sabe qué se espera de su conducta y siente que sus emociones importan.'},
+    A:{short:'Autoritario',full:'Autoritario',desc:'Calidez baja, control alto',
+       resumen:'Prioriza la obediencia, el orden y las normas estrictas, con poco espacio para el diálogo. {n} sabe qué se espera de su conducta, pero puede sentir que sus emociones y sus opiniones pesan poco.'},
+    P:{short:'Permisivo',full:'Permisivo',desc:'Calidez alta, límites débiles',
+       resumen:'Predominan el afecto y la cercanía, con pocas normas o poca firmeza para sostenerlas. {n} recibe mucho cariño, pero tiene pocas referencias claras sobre qué se espera de su conducta.'},
+    I:{short:'Indiferente',full:'Indiferente (negligente)',desc:'Calidez baja, límites débiles',
+       resumen:'Hay poca implicación emocional y poca supervisión en el día a día. {n} puede quedarse sin la guía y el acompañamiento que necesita, y sus emociones pueden pasar desapercibidas. Con frecuencia responde a sobrecarga, estrés o falta de apoyo en los adultos, y es un patrón que se puede cambiar.'}
+  };
+
+  var DIMS=['Apego y seguridad emocional','Regulación emocional y manejo del estrés','Autoestima y autoconcepto','Conducta y salud mental','Aprendizaje y desempeño escolar','Relaciones con pares y habilidades sociales','Autonomía e identidad'];
+
+  var ANALYSIS={
+    D:[
+      'Este estilo favorece que {n} construya un apego seguro: sabe que sus padres están disponibles y responden de forma predecible, de modo que puede usarlos como base segura para explorar, equivocarse y volver a pedir ayuda. En la edad escolar esto se refleja en confianza para contar errores y preocupaciones.',
+      'La combinación de validación emocional y límites (lo que Gottman llama entrenamiento emocional) se asocia con mejor regulación del enojo y de la ansiedad, mayor tolerancia a la frustración y una recuperación más rápida después del estrés. {n} aprende a poner palabras a lo que siente en lugar de actuarlo.',
+      'Es el contexto más favorable para un autoconcepto estable y realista. Como el afecto no depende del rendimiento, {n} puede valorarse sin necesidad de ser perfecto y tolera mejor la crítica y el fracaso.',
+      'En los metaanálisis, el estilo autoritativo se asocia con menos problemas externalizantes (desafío, agresión) e internalizantes (ansiedad, ánimo bajo) que los otros tres estilos. Además favorece que las normas se internalicen: se cumplen también cuando no hay un adulto presente.',
+      'Se asocia, en promedio, con mayor motivación intrínseca, mejor autorregulación de la atención y de las tareas, y mejores resultados. El error se interpreta como parte del aprendizaje y no como una amenaza.',
+      '{n} tiende a desarrollar mejor empatía, negociación y resolución de conflictos con sus pares, y presenta menor riesgo de participar en situaciones de acoso, ya sea como víctima o como agresor.',
+      'La autonomía se amplía de forma gradual y acompañada. En la preadolescencia esto permite que la búsqueda de identidad ocurra con diálogo y no con ruptura, y se asocia con menor consumo temprano de sustancias y menos conductas de riesgo.'
+    ],
+    A:[
+      'Cuando el afecto se percibe condicionado a la obediencia, {n} puede desarrollar un apego más inseguro o evitativo: cumple por temor a la reacción del adulto y tiende a esconder errores y preocupaciones para evitar el castigo o el reproche.',
+      'Con poca validación emocional, {n} tiene menos oportunidades de aprender a nombrar y manejar lo que siente. Las emociones intensas pueden contenerse hasta aparecer como explosiones, molestias físicas o ansiedad, y la regulación depende más del control externo que de recursos propios.',
+      'Las expectativas altas con poca calidez se asocian con una autoestima más frágil y condicionada al rendimiento y a la aprobación. {n} puede ser muy autoexigente y vivir el error como una amenaza.',
+      'La investigación asocia este estilo con más síntomas internalizantes (ansiedad, ánimo bajo, retraimiento) y, en algunos niños, con más conductas desafiantes o agresivas, sobre todo cuando el castigo es duro. Las normas se cumplen mientras hay un adulto presente, pero se internalizan menos.',
+      'Suele asociarse con buena obediencia y rendimiento a corto plazo, pero con menor motivación intrínseca, menos iniciativa y más miedo a equivocarse. {n} puede estudiar por temor a las consecuencias más que por interés.',
+      'Hay más riesgo de dificultades para negociar, expresar desacuerdos y ponerse en el lugar del otro. Algunos niños tienden a la sumisión y otros reproducen con sus pares el trato autoritario que reciben.',
+      'Con poca práctica en decidir, la autonomía se retrasa. En la preadolescencia y la adolescencia el estilo se asocia con más conflicto, ocultamiento o rebeldía, y con menos confianza para pedir ayuda a los padres.'
+    ],
+    P:[
+      'El vínculo es cálido y cercano, lo que favorece un apego seguro. Sin embargo, la falta de límites firmes puede dejar a {n} sin la estructura que da sensación de contención y de previsibilidad.',
+      '{n} recibe afecto, pero menos ayuda para tolerar la frustración y esperar. Tiende a mostrar más impulsividad, explosiones cuando algo no se le concede y mayor dificultad para postergar la gratificación.',
+      'Suele haber buena autoestima y seguridad personal, pero puede ser poco realista: a {n} le puede costar aceptar una crítica, perder o escuchar un «no».',
+      'Se asocia con más problemas de conducta (desafío, impulsividad) y, en la adolescencia, con mayor consumo temprano de alcohol y otras sustancias. Los síntomas de ansiedad y ánimo bajo suelen ser menores que en los estilos de baja calidez.',
+      'Con pocas rutinas y exigencias, {n} puede tener menos constancia, menor tolerancia al esfuerzo y resultados escolares más variables.',
+      '{n} puede ser sociable, pero con mayor riesgo de dificultades para respetar turnos y normas, y de esperar ser el centro del grupo, lo que genera conflictos con sus pares.',
+      'Se otorga mucha libertad antes de que {n} tenga las herramientas para manejarla. En la adolescencia puede aumentar la exposición a conductas de riesgo si no hay acuerdos ni supervisión.'
+    ],
+    I:[
+      'Cuando los adultos están poco disponibles o responden de forma impredecible, aumenta el riesgo de un apego inseguro o desorganizado. {n} puede aprender a no pedir ayuda o a buscarla de manera muy intensa.',
+      'Sin acompañamiento adulto, {n} debe manejar por su cuenta emociones que aún exceden su capacidad. Hay más riesgo de ansiedad, enojo intenso, retraimiento y dificultad para reconocer lo que siente.',
+      '{n} puede construir la idea de que sus necesidades no importan o de que merece poca atención. Se asocia con una autoestima más baja y menor sensación de valía personal.',
+      'En los metaanálisis es el estilo con peores resultados en promedio: más problemas externalizantes e internalizantes, y mayor riesgo de abandono escolar y de consumo temprano de sustancias en la adolescencia. Este riesgo disminuye de forma importante cuando otro adulto estable (abuelos, docentes, otro cuidador) ofrece vínculo y supervisión.',
+      'Con poco seguimiento y apoyo tiende a haber menor rendimiento, menor motivación, más ausentismo y dificultades de atención y de organización.',
+      'La falta de modelos de interacción y de supervisión se asocia con más dificultades de empatía y de resolución de conflictos, y con mayor riesgo de buscar pertenencia en grupos de pares de riesgo en la adolescencia.',
+      'La independencia aparece por ausencia y no por acompañamiento: {n} asume responsabilidades antes de tiempo y con poca guía, y busca su identidad con menos referentes.'
+    ]
+  };
+
+  var BANDS=[
+    {max:3,name:'primera infancia',text:'Etapa de apego y exploración: {n} descubre que tiene voluntad propia (los «no», las rabietas), todavía no regula sus emociones sin ayuda y necesita al adulto para sentirse seguro. Pesan mucho la presencia física, las rutinas y la coherencia entre los adultos.'},
+    {max:5,name:'edad preescolar',text:'Etapa de juego y primeras normas: {n} comprende reglas simples, amplía su lenguaje emocional y aprende sobre todo por imitación y por consecuencias inmediatas. Necesita que el adulto ponga palabras a lo que siente.'},
+    {max:8,name:'infancia media',text:'Etapa de consolidación de rutinas y reglas: {n} aprende la lectoescritura, depende todavía del adulto para regular sus emociones y necesita previsibilidad. Pesan más el afecto físico y verbal, las rutinas estables y las consecuencias breves y proporcionadas.'},
+    {max:11,name:'preadolescencia',text:'Etapa de mayor autonomía escolar y social: {n} gana pensamiento lógico, valora la justicia de las reglas, la amistad y la aprobación de sus pares, y empieza a cuestionar. Necesita explicaciones, acuerdos claros y espacio gradual para decidir.'},
+    {max:14,name:'adolescencia temprana',text:'Etapa de cambios puberales y búsqueda de identidad: {n} reclama privacidad e independencia, el grupo de pares gana peso y las emociones son más intensas. Necesita límites negociados, confianza y adultos disponibles que no rompan el vínculo.'}
+  ];
+
+  var STAGE_STYLE={
+    D:[
+      'A esta edad el estilo democrático se traduce en rutinas predecibles, límites breves y firmes, elecciones simples (¿camiseta roja o azul?) y mucha presencia afectiva para calmar las rabietas.',
+      'A esta edad el estilo democrático se traduce en reglas simples y repetidas, elogios concretos, explicaciones de una frase y ayuda para nombrar emociones. Conviene sostener el juego compartido.',
+      'A esta edad el estilo democrático se traduce en rutinas estables, elogios concretos y explicaciones breves. Conviene sostener el contacto físico y el juego compartido.',
+      'A esta edad el estilo democrático se traduce en normas conversadas, consecuencias lógicas y responsabilidades propias de la edad. Conviene mantener momentos de conversación a solas, sin sermones.',
+      'A esta edad el estilo democrático se traduce en normas negociadas en lo negociable y firmes en lo esencial (seguridad, salud, respeto), privacidad con acuerdos y disponibilidad para escuchar sin juzgar.'
+    ],
+    A:[
+      'A esta edad el exceso de órdenes y castigos puede intensificar el miedo y las rabietas. Conviene reemplazar el castigo por límites cortos, redirección y contención.',
+      'A esta edad conviene explicar el porqué de cada norma en una frase, usar consecuencias breves en lugar de gritos o amenazas y reconocer lo que {n} hace bien, no solo lo que hay que corregir.',
+      'A esta edad la obediencia por miedo puede ocultar errores y preocupaciones escolares. Conviene sumar explicaciones, elogios concretos y momentos de afecto sin exigencias.',
+      'A esta edad el control estricto y la falta de espacio para opinar aumentan la confrontación y el ocultamiento. Conviene abrir espacios de opinión y negociar lo negociable.',
+      'A esta edad el control rígido suele chocar con la búsqueda de autonomía y empujar al secreto o a la ruptura. Conviene pasar de ordenar a acordar, con pocos límites firmes y bien explicados.'
+    ],
+    P:[
+      'A esta edad el afecto es esencial, pero {n} también necesita límites cortos y consistentes que lo contengan. Conviene sostener la regla aunque haya llanto, acompañando.',
+      'A esta edad conviene fijar pocas reglas, repetirlas siempre igual y cumplir las consecuencias anunciadas, manteniendo la cercanía.',
+      'A esta edad conviene instalar rutinas estables (horarios de sueño, tareas, pantallas) y sostenerlas aunque aparezca la protesta.',
+      'A esta edad conviene recuperar acuerdos claros sobre tareas, pantallas y horarios, con consecuencias previsibles, sin perder la cercanía.',
+      'A esta edad conviene pactar límites claros en salidas, pantallas, alcohol y horarios, y supervisar con interés: el exceso de libertad aumenta la exposición a conductas de riesgo.'
+    ],
+    I:[
+      'A esta edad la disponibilidad del adulto es la base de todo. Conviene priorizar momentos diarios, breves pero completos, de atención (comida, baño, juego) y rutinas estables.',
+      'A esta edad conviene asegurar rutinas, supervisión cercana y ratos diarios de juego y conversación sin pantallas.',
+      'A esta edad conviene acompañar las tareas y las rutinas, conocer su día escolar y sostener momentos diarios de afecto y atención.',
+      'A esta edad conviene recuperar el interés por su vida escolar y social, conocer a sus amigos y mantener un horario compartido, aunque sea breve.',
+      'A esta edad conviene mantener la supervisión (con quién y dónde está), acuerdos básicos y al menos un momento diario de conversación real.'
+    ]
+  };
+
+  var nextId=3;
+  var children=[
+    {id:1,name:'',age:'',answers:{},reported:false,confirmDel:false},
+    {id:2,name:'',age:'',answers:{},reported:false,confirmDel:false}
+  ];
+
+  function $(s){return document.querySelector(s);}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function byId(id){for(var i=0;i<children.length;i++){if(children[i].id===id)return children[i];}return null;}
+  function tabName(c){return c.name.trim()||('Niño '+(children.indexOf(c)+1));}
+  function fill(t,n){return t.split('{n}').join(n);}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function reduced(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  function bandIndex(age){for(var i=0;i<BANDS.length;i++){if(age<=BANDS[i].max)return i;}return BANDS.length-1;}
+  function complete(c){if(!c.name.trim()||!c.age)return false;for(var i=0;i<N;i++){if(!c.answers[i])return false;}return true;}
+  function totalAnswered(){var n=0;children.forEach(function(c){for(var i=0;i<N;i++){if(c.answers[i])n++;}});return n;}
+
+  function scores(c){
+    var sum={D:0,A:0,P:0,I:0};
+    QUESTIONS.forEach(function(q,i){sum[q.s]+=(c.answers[i]||1);});
+    var out={};
+    ['D','A','P','I'].forEach(function(k){out[k]=Math.round(((sum[k]-5)/20)*100);});
+    return out;
+  }
+
+  function buildBlocks(c){
+    var n=c.name.trim(), sc=scores(c), age=parseInt(c.age,10);
+    var order=['D','A','P','I'], top=order[0];
+    order.forEach(function(k){if(sc[k]>sc[top])top=k;});
+    var rest=order.filter(function(k){return k!==top;}).sort(function(a,b){return sc[b]-sc[a];});
+    var st=STYLES[top], bi=bandIndex(age), band=BANDS[bi];
+    var blocks=[];
+    blocks.push({lead:'Estilo predominante: '+st.full+'. '+st.desc,text:''});
+    blocks.push({text:fill(st.resumen,n)});
+    if(sc[top]-sc[rest[0]]<=8){
+      blocks.push({text:'Perfil mixto: junto al estilo predominante aparecen rasgos relevantes del estilo '+STYLES[rest[0]].short+' ('+sc[rest[0]]+'%), de modo que conviene leer el informe como una orientación y no como una etiqueta.'});
+    }
+    blocks.push({text:'Democrático: '+sc.D+'% / Autoritario: '+sc.A+'% / Permisivo: '+sc.P+'% / Indiferente: '+sc.I+'%'});
+    blocks.push({text:'Análisis clínico y psicológico del posible efecto del estilo '+st.short+' en el desarrollo de '+n+'. Se trata de tendencias observadas en la investigación, no de predicciones: cada niño responde de manera distinta según su temperamento, su contexto y el resto de su entorno.'});
+    DIMS.forEach(function(d,i){blocks.push({lead:d+':',text:fill(ANALYSIS[top][i],n)});});
+    blocks.push({lead:'Lectura según la etapa de '+n+':',text:n+' tiene '+age+' años ('+band.name+'). '+fill(band.text,n)});
+    blocks.push({text:fill(STAGE_STYLE[top][bi],n)});
+    return {blocks:blocks,sc:sc,top:top};
+  }
+
+  function blocksHtml(blocks,inline){
+    var pS=inline?' style="margin:0 0 8pt;font-family:Calibri,Carlito,sans-serif;font-size:11pt;font-style:italic"':'';
+    var bS=inline?' style="font-style:italic;font-weight:bold"':'';
+    return blocks.map(function(b){
+      var lead=b.lead?'<b'+bS+'>'+esc(b.lead)+'</b>'+(b.text?' ':''):'';
+      return '<p'+pS+'>'+lead+esc(b.text)+'</p>';
+    }).join('');
+  }
+  function blocksText(blocks){
+    return blocks.map(function(b){return (b.lead?b.lead+(b.text?' ':''):'')+b.text;}).join('\n\n');
+  }
+
+  function plane(sc,top){
+    var w=((sc.D+sc.P)-(sc.A+sc.I))/2, k=((sc.D+sc.A)-(sc.P+sc.I))/2;
+    var x=clamp((w+100)/200,0.08,0.92), y=clamp((k+100)/200,0.15,0.85);
+    var cx=(30+x*220).toFixed(1), cy=(190-y*180).toFixed(1);
+    function on(q){return top===q?' on':'';}
+    return '<svg viewBox="0 0 260 214" role="img" aria-label="Posición en el plano de calidez y límites: estilo '+STYLES[top].short+'">'+
+      '<rect class="q-rect'+on('A')+'" x="30" y="10" width="109" height="89" rx="6"/>'+
+      '<rect class="q-rect'+on('D')+'" x="141" y="10" width="109" height="89" rx="6"/>'+
+      '<rect class="q-rect'+on('I')+'" x="30" y="101" width="109" height="89" rx="6"/>'+
+      '<rect class="q-rect'+on('P')+'" x="141" y="101" width="109" height="89" rx="6"/>'+
+      '<text class="q-txt'+on('A')+'" x="38" y="27">Autoritario</text>'+
+      '<text class="q-txt'+on('D')+'" x="242" y="27" text-anchor="end">Democrático</text>'+
+      '<text class="q-txt'+on('I')+'" x="38" y="183">Indiferente</text>'+
+      '<text class="q-txt'+on('P')+'" x="242" y="183" text-anchor="end">Permisivo</text>'+
+      '<text class="ax" x="30" y="206">Calidez baja</text>'+
+      '<text class="ax" x="250" y="206" text-anchor="end">Calidez alta</text>'+
+      '<g transform="translate(16,190) rotate(-90)"><text class="ax" text-anchor="start">Límites débiles</text></g>'+
+      '<g transform="translate(16,10) rotate(-90)"><text class="ax" text-anchor="end">Límites claros</text></g>'+
+      '<circle class="dot" cx="'+cx+'" cy="'+cy+'" r="7"/>'+
+      '</svg>';
+  }
+
+  function renderPeople(){
+    var rows=children.map(function(c,idx){
+      var ageOpts='<option value="">Elige…</option>';
+      for(var a=2;a<=14;a++){ageOpts+='<option value="'+a+'"'+(String(c.age)===String(a)?' selected':'')+'>'+a+' años</option>';}
+      var rm='';
+      if(children.length>1){
+        rm=c.confirmDel
+          ? '<button type="button" class="btn small ghost" data-del-yes="'+c.id+'">Sí, quitar</button><button type="button" class="btn link" data-del-no="'+c.id+'">No</button>'
+          : '<button type="button" class="btn link" data-del="'+c.id+'">Quitar</button>';
+      }
+      return '<div class="prow">'+
+        '<span class="num" aria-hidden="true">'+(idx+1)+'</span>'+
+        '<label class="f" for="name-'+c.id+'">Nombre del niño '+(idx+1)+'<input class="pname" data-kid="'+c.id+'" id="name-'+c.id+'" type="text" autocomplete="off" placeholder="Ej.: Ian Lucas" value="'+esc(c.name)+'"></label>'+
+        '<label class="f age" for="age-'+c.id+'">Edad<select class="page" data-kid="'+c.id+'" id="age-'+c.id+'">'+ageOpts+'</select></label>'+
+        '<div class="rm">'+rm+'</div>'+
+      '</div>';
+    }).join('');
+    $('#people').innerHTML=
+      '<h2>¿De qué niños vas a responder?</h2>'+
+      '<p class="lead">Puedes responder por varios hijos al mismo tiempo. Las edades válidas van de 2 a 14 años.</p>'+
+      rows+
+      '<div class="addrow"><button type="button" class="btn ghost" data-act="add">+ Añadir otro niño</button></div>';
+  }
+
+  function renderForm(){
+    var qs=QUESTIONS.map(function(q,i){
+      var rows=children.map(function(c,idx){
+        var radios=LABELS.map(function(l,k){
+          var id='c'+c.id+'-q'+i+'-v'+(k+1);
+          return '<label class="opt"><input type="radio" name="c'+c.id+'-q'+i+'" id="'+id+'" value="'+(k+1)+'"'+(c.answers[i]===k+1?' checked':'')+'><span>'+l+'</span></label>';
+        }).join('');
+        return '<div class="crow" id="r'+c.id+'-'+i+'">'+
+          '<span class="cn" data-cn="'+c.id+'"><span class="n">'+(idx+1)+'</span><span class="t">'+esc(tabName(c))+'</span></span>'+
+          '<div class="scale" role="radiogroup" aria-label="Frase '+(i+1)+' para '+esc(tabName(c))+'">'+radios+'</div></div>';
+      }).join('');
+      return '<li class="q"><div class="qh"><span class="qn">'+(i+1)+' de '+N+'</span><p class="qt">'+esc(q.t)+'</p></div><div class="rows">'+rows+'</div></li>';
+    }).join('');
+    $('#form').innerHTML=
+      '<h2>Las '+N+' frases</h2>'+
+      '<p class="lead">Lee cada frase. Para cada niño, marca qué tan seguido pasa en tu casa. Piensa en los últimos meses.</p>'+
+      '<div class="progress"><div class="prog"><i id="prog-bar"></i></div><span id="prog-txt"></span></div>'+
+      '<ol class="qs">'+qs+'</ol>'+
+      '<div class="actions"><button type="button" class="btn" data-act="finish">Ver informes</button></div>'+
+      '<p class="msg" id="msg" role="status" aria-live="polite"></p>';
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var tot=N*children.length, n=totalAnswered();
+    var bar=$('#prog-bar'), txt=$('#prog-txt');
+    if(bar)bar.style.width=(n/tot*100)+'%';
+    if(txt)txt.textContent=n+' de '+tot+' respondidas';
+  }
+
+  function say(t,ok){var m=$('#msg');if(!m)return;m.textContent=t;m.className='msg'+(ok?' ok':'');}
+
+  function reportCard(c){
+    var r=buildBlocks(c), sc=r.sc;
+    var bars=['D','A','P','I'].map(function(k){
+      return '<div class="bar'+(k===r.top?' top':'')+'"><span class="nm2">'+STYLES[k].short+'</span><div class="track"><i style="width:'+sc[k]+'%"></i></div><span class="v">'+sc[k]+'%</span></div>';
+    }).join('');
+    return '<article class="card" id="report-'+c.id+'">'+
+      '<div class="rhead"><div class="who"><h3>'+esc(c.name.trim())+'</h3><span class="pill">'+esc(c.age)+' años</span></div>'+
+      '<button type="button" class="btn ghost small" data-copy="'+c.id+'">Copiar informe</button></div>'+
+      '<div class="viz"><div class="bars">'+bars+'</div><figure class="plane" style="margin:0">'+plane(sc,r.top)+'<figcaption>Posición según tus respuestas</figcaption></figure></div>'+
+      '<div class="report">'+blocksHtml(r.blocks,false)+'</div>'+
+      '</article>';
+  }
+
+  function renderReports(){
+    var done=children.filter(function(c){return c.reported&&complete(c);});
+    if(!done.length){
+      $('#reports').innerHTML='<div class="empty"><p>Aquí aparecerá el informe de cada niño cuando completes todas las respuestas y pulses «Ver informes».</p></div>';
+      return;
+    }
+    $('#reports').innerHTML=done.map(reportCard).join('');
+  }
+
+  function flash(btn,t){
+    var old=btn.getAttribute('data-label')||btn.textContent;
+    btn.setAttribute('data-label',old);
+    btn.textContent=t;
+    setTimeout(function(){btn.textContent=old;},2200);
+  }
+
+  async function copyReport(id,btn){
+    var c=byId(id); if(!c)return;
+    var r=buildBlocks(c);
+    var html='<div style="font-family:Calibri,Carlito,sans-serif;font-size:11pt;font-style:italic">'+blocksHtml(r.blocks,true)+'</div>';
+    var text=blocksText(r.blocks);
+    try{
+      if(navigator.clipboard&&window.ClipboardItem){
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html':new Blob([html],{type:'text/html'}),
+          'text/plain':new Blob([text],{type:'text/plain'})
+        })]);
+        flash(btn,'Copiado');return;
+      }
+      throw new Error('sin ClipboardItem');
+    }catch(e1){
+      try{
+        await navigator.clipboard.writeText(text);
+        flash(btn,'Copiado como texto');return;
+      }catch(e2){
+        try{
+          var el=document.querySelector('#report-'+id+' .report');
+          var rg=document.createRange();rg.selectNodeContents(el);
+          var s=window.getSelection();s.removeAllRanges();s.addRange(rg);
+          flash(btn,'Texto seleccionado: Ctrl+C');
+        }catch(e3){flash(btn,'No se pudo copiar');}
+      }
+    }
+  }
+
+  function finish(){
+    for(var j=0;j<children.length;j++){
+      var c0=children[j];
+      if(!c0.name.trim()){say('Escribe el nombre del niño '+(j+1)+'.');var ni=document.getElementById('name-'+c0.id);if(ni){ni.focus();ni.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});}return;}
+      if(!c0.age){say('Elige la edad de '+c0.name.trim()+'.');var ai=document.getElementById('age-'+c0.id);if(ai){ai.focus();ai.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});}return;}
+    }
+    var missing=0, first=null;
+    children.forEach(function(c){
+      for(var i=0;i<N;i++){
+        var el=document.getElementById('r'+c.id+'-'+i);
+        if(!c.answers[i]){missing++;if(el)el.classList.add('missing');if(!first)first=el;}
+        else if(el){el.classList.remove('missing');}
+      }
+    });
+    if(missing){
+      say(missing===1?'Falta 1 respuesta. Está pintada de color.':'Faltan '+missing+' respuestas. Están pintadas de color.');
+      if(first)first.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'center'});
+      return;
+    }
+    children.forEach(function(c){c.reported=true;});
+    say('Listo. Los informes están más abajo.',true);
+    renderReports();
+    var card=document.getElementById('report-'+children[0].id);
+    if(card)card.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+  }
+
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-copy')){copyReport(parseInt(t.getAttribute('data-copy'),10),t);return;}
+    if(t.hasAttribute('data-del')){var d=byId(parseInt(t.getAttribute('data-del'),10));if(d){d.confirmDel=true;renderPeople();}return;}
+    if(t.hasAttribute('data-del-no')){var n=byId(parseInt(t.getAttribute('data-del-no'),10));if(n){n.confirmDel=false;renderPeople();}return;}
+    if(t.hasAttribute('data-del-yes')){
+      var id=parseInt(t.getAttribute('data-del-yes'),10);
+      children=children.filter(function(c){return c.id!==id;});
+      renderPeople();renderForm();renderReports();return;
+    }
+    var act=t.getAttribute('data-act');
+    if(act==='add'){
+      var c={id:nextId++,name:'',age:'',answers:{},reported:false,confirmDel:false};
+      children.push(c);renderPeople();renderForm();
+      var ni=document.getElementById('name-'+c.id);if(ni)ni.focus();
+    }
+    else if(act==='finish'){finish();}
+  });
+
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.classList&&t.classList.contains('pname')){
+      var c=byId(parseInt(t.getAttribute('data-kid'),10));if(!c)return;
+      c.name=t.value;
+      document.querySelectorAll('[data-cn="'+c.id+'"] .t').forEach(function(el){el.textContent=tabName(c);});
+      if(c.reported)renderReports();
+    }
+  });
+
+  document.addEventListener('change',function(e){
+    var t=e.target;
+    if(t.classList&&t.classList.contains('page')){
+      var c=byId(parseInt(t.getAttribute('data-kid'),10));if(!c)return;
+      c.age=t.value;
+      if(c.reported)renderReports();
+      return;
+    }
+    if(t.type==='radio'){
+      var m=t.name.match(/^c(\d+)-q(\d+)$/);if(!m)return;
+      var ch=byId(parseInt(m[1],10)),i=parseInt(m[2],10);
+      if(!ch)return;
+      ch.answers[i]=parseInt(t.value,10);
+      var row=document.getElementById('r'+ch.id+'-'+i);if(row)row.classList.remove('missing');
+      updateProgress();
+      if(ch.reported)renderReports();
+    }
+  });
+
+  renderPeople();renderForm();renderReports();
+})();
+</script>
+
+</body></html>
